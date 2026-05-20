@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(python -c \"import mediapipe as mp; import cv2; import numpy as np; print\\('mediapipe', mp.__version__\\); print\\('opencv', cv2.__version__\\); print\\('numpy', np.__version__\\)\")",
+      "Bash(where python3 *)",
+      "Bash(where py *)",
+      "Read(//c/Users/zschr/AppData/Local/Python//**)",
+      "Bash(/c/Users/zschr/AppData/Local/Python/bin/python3 -c \"import mediapipe as mp; import cv2; import numpy as np; print\\('mediapipe', mp.__version__\\); print\\('opencv', cv2.__version__\\); print\\('numpy', np.__version__\\)\")",
+      "Bash(where conda *)",
+      "Bash(where mamba *)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe\" -OutFile \"$env:USERPROFILE\\\\Downloads\\\\Miniconda3-latest.exe\" -UseBasicParsing; Write-Host \"Download complete\")",
+      "PowerShell(Start-Process -FilePath \"$env:USERPROFILE\\\\Downloads\\\\Miniconda3-latest.exe\" -ArgumentList \"/InstallationType=JustMe\", \"/RegisterPython=0\", \"/S\", \"/D=$env:USERPROFILE\\\\miniconda3\" -Wait -PassThru | Select-Object -ExpandProperty ExitCode)",
+      "PowerShell(Test-Path \"$env:USERPROFILE\\\\miniconda3\\\\Scripts\\\\conda.exe\")",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\Scripts\\\\conda.exe\" create -n choreoml python=3.11 -y 2>&1)",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\Scripts\\\\conda.exe\" tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main 2>&1; & \"$env:USERPROFILE\\\\miniconda3\\\\Scripts\\\\conda.exe\" tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r 2>&1; & \"$env:USERPROFILE\\\\miniconda3\\\\Scripts\\\\conda.exe\" tos accept --override-channels --channel https://repo.anaconda.com/pkgs/msys2 2>&1)",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\envs\\\\choreoml\\\\Scripts\\\\pip.exe\" install -r \"c:\\\\Users\\\\zschr\\\\ChoreoML-1\\\\requirements.txt\" 2>&1 | Select-String -Pattern \"\\(Successfully installed|ERROR|already satisfied|Downloading\\)\" | Select-Object -Last 30)",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\envs\\\\choreoml\\\\python.exe\" -c \"import mediapipe as mp; import cv2; import numpy as np; print\\('mediapipe', mp.__version__\\); print\\('opencv', cv2.__version__\\); print\\('numpy', np.__version__\\); print\\('python', __import__\\('sys'\\).version.split\\(\\)[0]\\)\")",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\envs\\\\choreoml\\\\python.exe\" -c \"import mediapipe; print\\(dir\\(mediapipe\\)\\)\")",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\envs\\\\choreoml\\\\Scripts\\\\pip.exe\" install \"mediapipe==0.10.14\" 2>&1 | Select-String -Pattern \"\\(Successfully|ERROR|No matching\\)\")",
+      "PowerShell(& \"$env:USERPROFILE\\\\miniconda3\\\\envs\\\\choreoml\\\\python.exe\" -c \"import mediapipe as mp; print\\(hasattr\\(mp, 'solutions'\\)\\); print\\(mp.__version__\\)\")"
+    ]
+  }
+}
